@@ -11,7 +11,7 @@ Tram Nguyen, tnnguy22
 
 ## Games
 
-**1. Jungle**: A scrolling 2D platformer where you race against a 60-second timer to reach the finish flag while avoiding enimies, death zones, and falling stars.
+**1. Bogrunner**: A side-scrolling jungle and swamp platformer where you leap across water pits, moving platforms, patrolling slimes, and falling stars to reach the flag before the 60-second timer runs out, with multiplayer revival and instant replay support.
 
 **2. Space Invaders**: A classic arcade shooter built with the engine's core systems.
 

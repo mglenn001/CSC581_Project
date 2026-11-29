@@ -1,11 +1,13 @@
 /* 
-    2D Individual game
-    Name: Mia Glenn
-    UnityID: mglenn2
-    Team: 8
-    Class: CSC 581 - Game Engine Foundations
-    Date: 12/1/2026
-*/
+ * 2D Individual Games
+ * Name: Mia Glenn
+ * UnityID: mglenn2
+ * Team: 8
+ * Class: CSC 581 - Game Engine Foundations
+ * Date: 12/1/2026
+ * Bogrunner Game: A timed jungle and swamp platformer featuring moving platforms, slimes, falling stars, 
+ *                 co-op tombstones, and replays.
+ */
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <SDL3_image/SDL_image.h>
