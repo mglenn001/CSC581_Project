@@ -1,12 +1,11 @@
 /* 
- * 2D Individual Games
+ * Bogrunner Game: A timed jungle and swamp platformer featuring moving platforms, slimes, falling stars, 
+ *                 co-op tombstones, and replays.
  * Name: Mia Glenn
  * UnityID: mglenn2
  * Team: 8
  * Class: CSC 581 - Game Engine Foundations
  * Date: 12/1/2026
- * Bogrunner Game: A timed jungle and swamp platformer featuring moving platforms, slimes, falling stars, 
- *                 co-op tombstones, and replays.
  */
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
@@ -68,6 +67,13 @@ const float FLAG_FPS = 8.0f;
 // Falling star hazard constants
 const int STARFALL_FRAME_COUNT = 4;
 const float STARFALL_FPS = 10.0f;
+
+// The star picture has empty space around it, so the hit box is smaller than the 48x48 draw box.
+// These numbers are where the visible star sits inside the 48x48 box (from the 72x72 sprite frame).
+const float STAR_HIT_X = 17.0f; // left edge of the visible star
+const float STAR_HIT_Y = 6.0f;  // top edge
+const float STAR_HIT_W = 14.0f; // width
+const float STAR_HIT_H = 22.0f; // height (bottom edge is at 28, where the star pixels end)
 
 struct StarfallHazard {
     float x;
@@ -179,7 +185,7 @@ int main(int argc, char* argv[]) {
     SDL_Renderer *renderer = nullptr;
  
     // Create the game window and renderer
-    std::string windowTitle = online ? "Game Engine - Client " + std::to_string(clientID) : "Game Engine";
+    std::string windowTitle = online ? "Bogrunner - Client " + std::to_string(clientID) : "Bogrunner";
  
     if (!SDL_CreateWindowAndRenderer(
             windowTitle.c_str(),
@@ -1290,15 +1296,21 @@ int main(int argc, char* argv[]) {
                 star.animTimer += deltaTime;
                 star.frame = (int)(star.animTimer * STARFALL_FPS) % STARFALL_FRAME_COUNT;
 
-                bool hitsPlayer = !dead && (playerX < star.x + star.w) && (playerX + playerW > star.x) &&
-                                  (playerY < star.y + star.h) && (playerY + playerH > star.y);
+                // Use the visible part of the star, not the whole 48x48 picture box
+                float hitL = star.x + STAR_HIT_X;
+                float hitR = hitL + STAR_HIT_W;
+                float hitT = star.y + STAR_HIT_Y;
+                float hitB = hitT + STAR_HIT_H;
+                bool hitsPlayer = !dead && (playerX < hitR) && (playerX + playerW > hitL) &&
+                                  (playerY < hitB) && (playerY + playerH > hitT);
                 if (hitsPlayer) {
                     raiseEvent(EventType::Collision, EventPriority::High, "starfall");
                     star.impacting = true;
                     star.impactTimer = 0.35f;
                     star.frame = 0;
-                } else if (star.y + star.h >= groundY) {
-                    star.y = groundY - star.h;
+                } else if (hitB >= groundY) {
+                    // Land with the visible star bottom on the ground
+                    star.y = groundY - (STAR_HIT_Y + STAR_HIT_H);
                     star.impacting = true;
                     star.impactTimer = 0.35f;
                     star.frame = 0;

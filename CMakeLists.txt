@@ -50,8 +50,40 @@ target_link_libraries(
     SDL3::SDL3
     SDL3_image::SDL3_image
 )
+
+# Bubble Shooter standalone single-player game
+add_executable(
+    bubble_shooter
+    src/bubble_shooter.cpp
+    src/Entity.cpp
+    src/Physics.cpp
+    src/Input.cpp
+    src/Collision.cpp
+    src/Scaling.cpp
+    src/Timeline.cpp
+)
+
+target_include_directories(
+    bubble_shooter
+    PRIVATE
+    ${CPPZMQ_INCLUDE_DIR}
+    ${ZMQ_INCLUDE_DIRS}
+)
+
+target_link_directories(
+    bubble_shooter
+    PRIVATE
+    ${ZMQ_LIBRARY_DIRS}
+)
+
+target_link_libraries(
+    bubble_shooter
+    PRIVATE
+    SDL3::SDL3
+    SDL3_image::SDL3_image
+)
  
-# Game client (has the SDL window)
+# Bogrunner (platformer) multi-player game
 add_executable(
     main
     src/main.cpp
