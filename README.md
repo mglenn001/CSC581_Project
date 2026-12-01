@@ -80,7 +80,7 @@ make
 
 ----------
 
-### 4. Run the games
+### 4. Run the games (in the build folder)
 
 #### For Bogrunner
 
